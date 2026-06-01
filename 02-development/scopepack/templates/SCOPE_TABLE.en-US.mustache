@@ -1,0 +1,20 @@
+# Scope Mapping Table ({{project_name}}) — {{version}}
+
+- Client: {{client_name}}
+- Project: {{project_name}}
+- Version: {{version}}
+- Export date: {{export_date}}
+
+> This table maps contract/scope items to delivery evidence.
+> Any item marked "Delivered" must have at least one evidence file or folder attached.
+
+| ID | Scope Item | Contract Ref | Status | Evidence | Notes |
+|---|---|---|---|---|---|
+{{#scope_items}}
+| {{id}} | {{title}} | {{contract_ref}} | {{status_label}} | {{#evidence_list}}`{{path}}` ({{purpose}}){{/evidence_list}}{{^has_evidence}}—{{/has_evidence}} | {{notes}} |
+{{/scope_items}}
+
+## Summary
+
+- Total scope items: {{total_scope_count}}
+- Delivered: {{delivered_count}}

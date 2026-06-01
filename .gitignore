@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE（保留团队共享的 launch 配置）
+.vscode/*
+!.vscode/launch.json
+
+# ScopePack 桌面应用构建产物与依赖
+02-development/scopepack/node_modules/
+02-development/scopepack/out/
+02-development/scopepack/dist/
+
+# 日志与本地环境
+*.log
+.env
+.env.*
+!.env.example
+
+# TypeScript 缓存
+*.tsbuildinfo

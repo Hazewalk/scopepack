@@ -1,0 +1,66 @@
+# electron-builder 打包配置
+# 负责将 Electron 应用打包为 Windows NSIS 安装包 和 macOS DMG
+
+# 国内镜像加速（避免直连 GitHub 超时）
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+
+appId: com.scopepack.app
+productName: ScopePack
+copyright: "Copyright © 2026"
+
+# 打包文件范围：只包含构建产物，排除源码和开发依赖
+files:
+  - out/**/*
+  - templates/**/*
+  - resources/**/*
+  - package.json
+  - node_modules/**/*
+
+# 额外的非代码资源（图标等，在 resources/ 目录中）
+extraResources:
+  - from: resources/
+    to: resources/
+    filter: "**/*"
+  - from: templates/
+    to: templates/
+    filter: "**/*.mustache"
+
+# 目录结构：构建产物在 out/，打包结果在 dist/
+directories:
+  buildResources: resources
+  output: dist
+
+# ── Windows 打包 ──────────────────────────────────────────────────────────
+win:
+  # 无代码签名证书时关闭：避免下载 winCodeSign 并在解压时创建符号链接（需管理员/开发者模式）
+  signAndEditExecutable: false
+  target:
+    - target: nsis        # 生成 .exe 安装程序
+      arch:
+        - x64
+  # icon 需要 .ico 格式，分辨率建议 256x256
+  icon: resources/icon.ico
+
+nsis:
+  oneClick: false         # 允许用户自选安装路径
+  allowToChangeInstallationDirectory: true
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+
+# ── macOS 打包 ────────────────────────────────────────────────────────────
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64           # Apple Silicon 支持
+  icon: resources/icon.icns
+  category: public.app-category.productivity
+
+dmg:
+  title: "ScopePack Installer"
+  background: resources/dmg-background.png   # 可选：DMG 背景图
+  window:
+    width: 540
+    height: 380

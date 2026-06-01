@@ -1,0 +1,40 @@
+# Acceptance Checklist ({{project_name}}) — {{version}}
+
+- Client: {{client_name}}
+- Project: {{project_name}}
+- Version: {{version}}
+- Delivery date: {{export_date}}
+
+## Acceptance Method
+
+- Acceptance environment: {{accept_env}}
+- Live URL: {{live_url}}
+- Credentials handoff: see `CREDENTIALS_HANDOFF.en-US.md`
+
+## Acceptance Items (by Scope)
+
+> Instructions: check `[x]` when accepted. If adjustments are needed, add notes below.
+
+{{#scope_items}}
+### {{id}} {{title}}
+
+- **Contract ref**: {{contract_ref}}
+- **Status**: {{status_label}}
+- **Acceptance criteria**:
+{{#acceptance_lines}}
+  - {{.}}
+{{/acceptance_lines}}
+{{^acceptance_lines}}
+  - (not specified)
+{{/acceptance_lines}}
+- **Evidence**:
+{{#evidence_list}}
+  - `{{path}}` ({{purpose}})
+{{/evidence_list}}
+{{^has_evidence}}
+  - (none attached)
+{{/has_evidence}}
+- **Result**: [ ] Accepted  / [ ] Needs adjustment
+- **Notes**: {{notes}}
+
+{{/scope_items}}

@@ -1,0 +1,9 @@
+{
+  // 根 tsconfig：仅用于项目引用聚合，不直接编译文件
+  // 实际编译由 tsconfig.node.json（main/preload）和 tsconfig.web.json（renderer）承担
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.web.json" }
+  ]
+}

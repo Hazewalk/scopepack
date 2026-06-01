@@ -1,0 +1,20 @@
+# 范围对照表（{{project_name}}）— {{version}}
+
+- 客户：{{client_name}}
+- 项目：{{project_name}}
+- 版本：{{version}}
+- 导出时间：{{export_date}}
+
+> 本表用于对照合同/范围条款与交付证据。
+> 若某条标记「已交付」，则至少绑定 1 个本地证据（文件或目录）。
+
+| ID | 范围条目（功能点） | 合同引用 | 状态 | 交付证据 | 备注 |
+|---|---|---|---|---|---|
+{{#scope_items}}
+| {{id}} | {{title}} | {{contract_ref}} | {{status_label}} | {{#evidence_list}}`{{path}}`（{{purpose}}）{{/evidence_list}}{{^has_evidence}}—{{/has_evidence}} | {{notes}} |
+{{/scope_items}}
+
+## 统计
+
+- 总条目数：{{total_scope_count}}
+- 已交付：{{delivered_count}}

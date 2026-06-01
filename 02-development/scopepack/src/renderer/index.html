@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    CSP：阻止 XSS 和外部资源加载
+    - default-src 'self'：仅允许加载同源资源
+    - script-src 'self'：不允许内联脚本（Vite 会处理模块引用）
+    - img-src 允许 data: 用于图标等内联图片
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss: http://localhost:* http://127.0.0.1:*;"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScopePack</title>
+</head>
+<body>
+  <!-- React 挂载点 -->
+  <div id="root"></div>
+  <!-- electron-vite 在开发模式下注入 HMR 脚本，在生产模式下打包为静态文件 -->
+  <script type="module" src="./src/main.tsx"></script>
+</body>
+</html>

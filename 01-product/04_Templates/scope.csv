@@ -1,0 +1,4 @@
+id,title,contract_ref,acceptance,status
+F-001,首页改版,合同 3.1,客户可在生产环境访问首页,not_started
+F-002,用户登录,合同 3.2,支持注册/登录/退出,in_progress
+F-003,管理后台,合同 4.1,管理员可登录并查看仪表盘,not_started

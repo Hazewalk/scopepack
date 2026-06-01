@@ -1,0 +1,25 @@
+{
+  // Main 进程与 Preload 脚本的 TypeScript 配置
+  // 这两个进程运行在 Node.js 环境，不需要 DOM 类型
+  "compilerOptions": {
+    "composite": true,               // 支持项目引用
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noEmit": true,                  // 由 electron-vite（Rollup）处理输出，tsc 仅做类型检查
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@main/*": ["src/main/*"],
+      "@preload/*": ["src/preload/*"]
+    }
+  },
+  "include": [
+    "src/main/**/*.ts",
+    "src/preload/**/*.ts",
+    "electron.vite.config.ts"
+  ]
+}

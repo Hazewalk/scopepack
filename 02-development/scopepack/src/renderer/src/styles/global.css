@@ -1,0 +1,63 @@
+/*
+ * 全局样式
+ *
+ * @tailwind 指令：Tailwind 在构建时将这三行替换为对应的 CSS
+ *   - base:       normalize/reset 基础样式
+ *   - components: 可复用组件 class
+ *   - utilities:  工具 class（如 p-4, flex, text-gray-900 等）
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 全局基础样式 ─────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* 与 Shadcn/ui 兼容的 CSS 变量（使用 HSL 格式） */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 238.7 83.5% 66.7%;      /* Indigo-500 */
+    --primary-foreground: 0 0% 100%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+    --radius: 0.5rem;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: theme('fontFamily.sans');
+    /* Electron 应用：禁用文字选中（不适用于输入框） */
+    user-select: none;
+  }
+
+  /* 输入框、文本区域允许文字选中（Electron 全局 user-select:none 时需显式放开） */
+  input, textarea, select, [contenteditable] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* 禁用 Electron 默认的拖拽行为 */
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* 滚动条美化（Webkit） */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}

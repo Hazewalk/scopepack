@@ -1,0 +1,40 @@
+# 验收清单（{{project_name}}）— {{version}}
+
+- 客户：{{client_name}}
+- 项目：{{project_name}}
+- 版本：{{version}}
+- 交付日期：{{export_date}}
+
+## 验收方式
+
+- 验收环境：{{accept_env}}
+- 上线地址：{{live_url}}
+- 账号交接：见 `CREDENTIALS_HANDOFF.zh-CN.md`
+
+## 验收项（按功能点）
+
+> 勾选说明：客户验收通过请勾选 `[x]`，如需修改请在备注中说明。
+
+{{#scope_items}}
+### {{id}} {{title}}
+
+- **合同引用**：{{contract_ref}}
+- **状态**：{{status_label}}
+- **验收标准**：
+{{#acceptance_lines}}
+  - {{.}}
+{{/acceptance_lines}}
+{{^acceptance_lines}}
+  - （未填写）
+{{/acceptance_lines}}
+- **交付证据**：
+{{#evidence_list}}
+  - `{{path}}` （{{purpose}}）
+{{/evidence_list}}
+{{^has_evidence}}
+  - （未绑定）
+{{/has_evidence}}
+- **验收结果**：[ ] 通过  / [ ] 需调整
+- **备注**：{{notes}}
+
+{{/scope_items}}

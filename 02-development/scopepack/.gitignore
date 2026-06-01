@@ -1,0 +1,17 @@
+# 构建产物
+out/
+dist/
+
+# 依赖
+node_modules/
+
+# 开发工具
+.DS_Store
+*.local
+
+# TypeScript 缓存
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Electron 开发日志
+*.log
